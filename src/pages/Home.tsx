@@ -136,12 +136,12 @@ const Home = () => {
         <HeroVideo />
         <div className="hero-overlay" />
         <div className="hero-content">
-          <p className="section-kicker light">Willkommen bei Urfa Grill</p>
+          <p className="section-kicker light">Urfa Grill · Hildesheim</p>
           {operating && <span className={`status-badge status-${operating.isOpen?'confirmed':'delivered'}`}>{operating.isOpen?'Annahme geöffnet':'Annahme pausiert'}</span>}
-          <h1>Feuer. Handwerk.<br /><span className="brand-heading-accent">Echter Geschmack.</span></h1>
-          <p>Türkische Grillklassiker, frisch zubereitet und in wenigen Schritten bestellt.</p>
+          <h1>Spezialitäten<br /><span className="brand-heading-accent">vom Holzkohlegrill</span></h1>
+          <p>Tavuk Şiş, gemischte Grillteller und vegetarische Gerichte in der Hildesheimer Innenstadt.</p>
           <div className="hero-actions">
-            <Link className="red-button" to="/menu">Jetzt bestellen</Link>
+            <Link className="red-button" to="/menu">Zur Speisekarte</Link>
             <Link className="outline-button light" to="/about">Unsere Geschichte</Link>
           </div>
         </div>
@@ -175,30 +175,30 @@ const Home = () => {
       <section id="service" className="service-showcase home-reveal" aria-labelledby="service-title">
         <header className="service-heading">
           <p className="service-eyebrow">URFA GRILL</p>
-          <h2 id="service-title">Frisch. <em>Authentisch.</em></h2>
-          <p>Deine Lieblingsgerichte – frisch zubereitet und jederzeit für dich da.</p>
+          <h2 id="service-title">Hier essen <em>oder mitnehmen?</em></h2>
+          <p><Link to="/menu" style={{ textDecoration: 'underline' }}>Gerichte zur Abholung auswählen</Link></p>
         </header>
         <div className="service-copy left">
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="100" d="M32 59S9 39 9 24a23 23 0 0 1 46 0c0 15-23 35-23 35Z" /><path pathLength="100" d="M41 24a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
           <h3>MITTEN IN HILDESHEIM</h3>
-          <p>Ein moderner Treffpunkt für ehrliche Grillküche und entspannte Abende.</p>
+          <p>Du findest uns in der Schuhstraße 39.</p>
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="100" d="M4 17 32 3l28 14v30L32 61 4 47Z" /><path pathLength="100" d="M4 17l28 15 28-15M32 32v29M18 10l28 15v15" /></svg>
           <h3>ABHOLUNG</h3>
-          <p>Bestelle digital und hole deine Auswahl frisch zubereitet ab.</p>
+          <p>Hol deine Bestellung direkt im Restaurant ab.</p>
         </div>
         <ServiceCards />
         <div className="service-copy right">
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="100" d="M60 32a28 28 0 1 1-56 0 28 28 0 0 1 56 0Z" /><path pathLength="100" d="M32 13v19h17" /></svg>
-          <h3>TÄGLICH FRISCH</h3>
-          <p>Kurze Wege, klare Abläufe und Zubereitung direkt nach deiner Bestellung.</p>
+          <h3>RESERVIERUNG</h3>
+          <p><Link to="/reservar" style={{ textDecoration: 'underline' }}>Datum und Uhrzeit wählen</Link></p>
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="100" d="M5 10h54a2 2 0 0 1 2 2v40a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z" /><path pathLength="100" d="M3 22h58M32 43h6M47 43h8" /></svg>
-          <h3>TRANSPARENT</h3>
-          <p>Alle Preise, Mengen und Bestellschritte jederzeit im Blick.</p>
+          <h3>PREISE</h3>
+          <p>Im Warenkorb siehst du den Gesamtpreis inklusive Extras.</p>
         </div>
       </section>
 
       <section id="gallery" className="food-gallery editorial-section" aria-labelledby="food-gallery-title">
-        <div className="section-title-row"><div><p className="section-kicker">Türkische Küche</p><h2 id="food-gallery-title">Frisch. Herzhaft. Authentisch.</h2></div><Link className="red-button" to="/menu">Speisekarte entdecken</Link></div>
+        <div className="section-title-row"><div><p className="section-kicker">Türkische Küche</p><h2 id="food-gallery-title">Ein Blick auf die Teller</h2></div><Link className="red-button" to="/menu">Speisekarte entdecken</Link></div>
         <div className="food-gallery-grid">
           <img src={assetUrl('assets/urfa-table.webp')} alt="Türkische Spezialitäten mit Fleisch, Salat und Dips" width="1400" height="613" loading="lazy" decoding="async" />
           <img src={assetUrl('assets/urfa-skewers.webp')} alt="Gegrillte Fleischspieße mit Gemüse und Saucen" width="679" height="889" loading="lazy" decoding="async" />
@@ -214,7 +214,7 @@ const Home = () => {
         <div className="location-copy">
           <p className="section-kicker">Besuche uns</p>
           <h2>Hildesheim</h2>
-          <p>Türkische Gastfreundschaft, offener Grill und ein digitaler Bestellprozess, der sich einfach anfühlt.</p>
+          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Schuhstra%C3%9Fe+39+31134+Hildesheim" style={{ textDecoration: 'underline' }}>Route in Google Maps öffnen</a></p>
           <dl>
             <div><dt>Adresse</dt><dd>Schuhstraße 39, 31134 Hildesheim</dd></div>
             <div><dt>Kontakt</dt><dd><a href="tel:04951219890410">04951 219890410</a></dd></div>
