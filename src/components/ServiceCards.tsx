@@ -9,6 +9,8 @@ const cards = [
 export default function ServiceCards() {
   const [active, setActive] = useState(0);
   const [started, setStarted] = useState(false);
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [dragOffset, setDragOffset] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [dragCard, setDragCard] = useState<number | null>(null);
@@ -20,18 +22,26 @@ export default function ServiceCards() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setStarted(true);
-        observer.disconnect();
-      }
+      setStarted(entry.isIntersecting);
     }, { threshold: .1 });
-    const section = root.current?.closest('section');
-    if (section) observer.observe(section);
+    if (root.current) observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!started || dragging) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => setPaused(preference.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    preference.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => {
+      preference.removeEventListener('change', updateMotion);
+      document.removeEventListener('visibilitychange', updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!started || dragging || paused || !pageVisible) return;
     let interval: number | undefined;
     const timer = window.setTimeout(() => {
       if (!document.hidden) setActive(value => (value + 1) % cards.length);
@@ -41,7 +51,7 @@ export default function ServiceCards() {
       }, 4000);
     }, firstCycle.current ? 3000 : 4000);
     return () => { window.clearTimeout(timer); window.clearInterval(interval); };
-  }, [started, dragging]);
+  }, [started, dragging, paused, pageVisible]);
 
   const endDrag = (clientX: number, index: number, cancelled = false) => {
     const distance = start.current === null ? 0 : clientX - start.current;
@@ -58,7 +68,7 @@ export default function ServiceCards() {
 
   return <div ref={root} className="service-card-carousel" role="region" aria-label="Einblicke in unsere Küche">
     <img className="service-garnish" src={assetUrl('assets/service-garnish.webp')} alt="" aria-hidden="true" loading="lazy" />
-    <div className="service-card-stage">
+    <div className="service-card-stage" onFocusCapture={() => setPaused(true)}>
       {cards.map((card, index) => <button key={card.image} type="button"
         className={`service-photo-card ${active === index ? 'is-front' : 'is-back'}`}
         style={dragCard === index ? { '--drag-offset': `${dragOffset}px` } as React.CSSProperties : undefined}
@@ -81,12 +91,19 @@ export default function ServiceCards() {
         }}
         onPointerUp={event => { if (pointer.current === event.pointerId) endDrag(event.clientX, index); }}
         onPointerCancel={event => { if (pointer.current === event.pointerId) endDrag(event.clientX, index, true); }}
+        onLostPointerCapture={event => { if (pointer.current === event.pointerId) endDrag(event.clientX, index, true); }}
         onClick={() => { if (!dragged.current) setActive(value => index === value ? (value + 1) % cards.length : index); dragged.current = false; }}>
-        <img src={assetUrl(`assets/${card.image}`)} alt={card.alt} draggable={false} loading="lazy" decoding="async" />
+        <img src={assetUrl(`assets/${card.image}`)} alt={card.alt} draggable={false} loading={started ? 'eager' : 'lazy'} decoding="async" />
       </button>)}
     </div>
     <div className="service-card-controls">
-      <span aria-live="off">{active + 1} / {cards.length}</span>
+      <button type="button" aria-label={paused ? 'Bildwechsel starten' : 'Bildwechsel pausieren'}
+        onClick={() => setPaused(value => !value)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {paused ? <path d="m9 5 10 7-10 7Z" /> : <path d="M8 5v14M16 5v14" />}
+        </svg>
+      </button>
+      <span aria-live={paused ? 'polite' : 'off'} aria-atomic="true">{active + 1} / {cards.length}</span>
     </div>
   </div>;
 }
