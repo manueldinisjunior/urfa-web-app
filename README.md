@@ -183,6 +183,8 @@ The homepage has six independent sections, in this order:
 
 The side navigation links to each section and marks the current section. The service entrance waits for scrolling to settle and resets after leaving the viewport. Reduced-motion preferences disable the decorative animation.
 
+Service photos rotate after 3 seconds on first view, then every 4 seconds. The play/pause control lets visitors stop rotation. Rotation pauses outside the viewport, in hidden tabs and when a photo receives keyboard focus. Reduced-motion preferences start the carousel paused; clicking or swiping a photo remains available.
+
 ### Languages and external media
 
 The header selector provides German, English, Turkish and Portuguese. Non-German selections load Google Translate on demand and store the preference under `urfa-language` in local storage. The custom menu replaces the visible translation toolbar. Returning to German clears the translation cookie and reloads the application.
